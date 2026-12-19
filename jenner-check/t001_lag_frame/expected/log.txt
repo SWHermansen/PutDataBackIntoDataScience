@@ -1,0 +1,69 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data Florida;
+4          input weekend :mmddyy10. asofdate :mmddyy10. COVID_19Deaths AllcauseDeaths PercentExpectedDeaths PneumoniaDeaths InfluenzaDeaths;
+5          format weekend asofdate mmddyy10.;
+6          datalines;
+18         ;
+19         run;
+
+NOTE: The data set WORK.FLORIDA has 11 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         proc sql;
+22         create table weeks as
+23         select weekend as endWeek,asofdate,COVID_19Deaths,AllcauseDeaths,PercentExpectedDeaths,PneumoniaDeaths,InfluenzaDeaths
+24         from Florida
+25         order by endWeek descending,asofdate descending
+26         ;
+NOTE: Table WORK.WEEKS created, with 11 rows and 7 columns.
+27         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+28         data daysList;
+29         do i = 1 to 184 ;
+30         day = mdy(3,27,2020) + i;
+31         output;
+32         end;
+33         format day mmddyy10. ;
+34         run;
+
+NOTE: The data set WORK.DAYSLIST has 184 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35         proc sql;
+36         create table daysObs as
+37         select i as index,day,endWeek,asofDate,asofDate - endWeek as lag,allCauseDeaths,PercentExpectedDeaths
+38         from daysList as r1
+39         left join
+40         weeks as r2
+41         on r1.day = r2.endWeek
+42         order by day,asofDAte
+43         ;
+NOTE: Table WORK.DAYSOBS created, with 108 rows and 7 columns.
+44         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+45         proc print data=daysObs(where=(not missing(endWeek))); run;
+
+NOTE: There were 11 observations read from the data set WORK.DAYSOBS.
+      WHERE  not MISSING(endWeek);
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
