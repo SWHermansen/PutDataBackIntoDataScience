@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_spline_five_knots",
+  "source_file": "lags.sas",
+  "source_blob_sha": "e24f3d86ba0b0d95a8e5a56a07dc3a897d8f5652",
+  "source_commit": "b0cabc639a9741c1c8385c82ad67e44cf37cf7ac",
+  "notes": "Five-knot natural cubic TPF spline PROC GLMSELECT block as written, on a 20-row inline stand-in for daysRecalled (their SQL step that builds it needs the CDC workbook)."
+}

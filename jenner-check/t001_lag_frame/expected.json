@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-19",
+  "_captured_run_id": "r_1772bd6a9f714e30a96789cc3c752904",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "Table WORK.DAYSOBS created, with 108 rows",
+    "Table WORK.WEEKS created, with 11 rows",
+    "The data set WORK.DAYSLIST has 184 observations"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

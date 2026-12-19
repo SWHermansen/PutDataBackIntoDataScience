@@ -1,0 +1,28 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data daysRecalled;
+4          input lag propMax;
+5          datalines;
+26         ;
+27         run;
+
+NOTE: The data set WORK.DAYSRECALLED has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28         ods select ANOVA ParameterEstimates SplineKnots;
+29         proc glmselect data=daysRecalled;
+30         effect spl = spline(lag/ details naturalcubic basis=tpf(noint)
+31         knotmethod=percentilelist(5 27.5 50 72.5 95));
+32         model propMax = spl / selection=none;
+33         output out=SplineOut predicted=Fit;
+34         quit;
+NOTE: The data set WORK.SPLINEOUT has 20 observations and 3 variables.
+NOTE: PROCEDURE GLMSELECT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

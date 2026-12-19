@@ -1,0 +1,22 @@
+                                                   The Jenner System             14:04 Saturday, December 19, 2026     1
+
+                                                The GLMSELECT Procedure
+                                                  Analysis of Variance                      
+
+                            Source                 DF  Sum of Squares  Mean Square   F Value
+                            ---------------  --------  --------------  -----------  --------
+                            Model                   4         0.65620      0.16405    956.88
+                            Error                  15         0.00257   0.00017144          
+                            Corrected Total        19         0.65877                       
+
+                                                  Parameter Estimates                   
+
+                                Parameter        DF   Estimate  Standard Error   t Value
+                                ---------  --------  ---------  --------------  --------
+                                Intercept         1   0.342927        0.013616     25.19
+                                spl 1             1   0.033454        0.001732     19.32
+                                spl 2             1  -0.003495        0.000560     -6.24
+                                spl 3             1   0.004293        0.000915      4.69
+                                spl 4             1  -0.000627        0.000405     -1.55
+
+

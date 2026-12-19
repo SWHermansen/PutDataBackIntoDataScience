@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-19",
+  "_captured_run_id": "r_68037360580a4885853f6d16c735801c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.SPLINEOUT has 20 observations",
+    "PROCEDURE GLMSELECT used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
